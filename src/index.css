@@ -1,0 +1,518 @@
+@import 'tailwindcss';
+
+/* Pre-cached self-hosted font subsets with immediate font-display: swap */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D8-02DC, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D8-02DC, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D8-02DC, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-600-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D1, U+02D8-02DC, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/cormorant-garamond-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+}
+
+/* ==========================================================================
+   JapaTapa Theme Token Architecture (CSS Custom Properties per Mantra)
+   ========================================================================== */
+
+:root,
+[data-theme='krishna'] {
+  --bg-canvas: #f7f2e8;
+  --bg-surface: #fcf9f2;
+  --bg-surface-muted: #efe8d8;
+  --ink-primary: #243238;
+  --ink-secondary: #4d5f66;
+  --ink-muted: #69797e;
+  --accent-primary: #2f6670;
+  --accent-primary-deep: #1e4951;
+  --accent-primary-soft: rgba(47, 102, 112, 0.12);
+  --accent-gold: #b68d40;
+  --accent-gold-bright: #d4ad5c;
+  --accent-gold-soft: rgba(182, 141, 64, 0.16);
+  --accent-botanical: #5e7e6c;
+  --border-subtle: rgba(36, 50, 56, 0.12);
+  --border-gold: rgba(182, 141, 64, 0.34);
+  --shadow-soft: 0 12px 32px -12px rgba(36, 50, 56, 0.14);
+  --glass-bg: linear-gradient(145deg, rgba(47, 102, 112, 0.86), rgba(31, 74, 82, 0.92));
+  --glass-bg-lite: linear-gradient(145deg, #2f6670, #214c54);
+  --glass-rim: rgba(252, 249, 242, 0.42);
+  --heatmap-0: #eae2d1;
+  --heatmap-1: #dfd0a8;
+  --heatmap-2: #c9a65b;
+  --heatmap-3: #5b8d8f;
+  --heatmap-4: #2f6670;
+}
+
+[data-theme='gayatri'] {
+  --bg-canvas: #fbf4e6;
+  --bg-surface: #fffbf2;
+  --bg-surface-muted: #f4e5c8;
+  --ink-primary: #3b2616;
+  --ink-secondary: #68492c;
+  --ink-muted: #846447;
+  --accent-primary: #c46a1c;
+  --accent-primary-deep: #964c10;
+  --accent-primary-soft: rgba(196, 106, 28, 0.12);
+  --accent-gold: #d99326;
+  --accent-gold-bright: #f0b64e;
+  --accent-gold-soft: rgba(217, 147, 38, 0.18);
+  --accent-botanical: #b5682a;
+  --border-subtle: rgba(59, 38, 22, 0.13);
+  --border-gold: rgba(217, 147, 38, 0.38);
+  --shadow-soft: 0 12px 32px -12px rgba(96, 54, 18, 0.16);
+  --glass-bg: linear-gradient(145deg, rgba(196, 106, 28, 0.88), rgba(150, 76, 16, 0.94));
+  --glass-bg-lite: linear-gradient(145deg, #c46a1c, #964c10);
+  --glass-rim: rgba(255, 251, 242, 0.48);
+  --heatmap-0: #efe1c6;
+  --heatmap-1: #f1cc8b;
+  --heatmap-2: #e2a246;
+  --heatmap-3: #cb7a26;
+  --heatmap-4: #964c10;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family:
+      'Plus Jakarta Sans',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 18% 8%, var(--accent-gold-soft), transparent 46%),
+      radial-gradient(circle at 86% 88%, var(--accent-primary-soft), transparent 48%),
+      var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.font-display-serif {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+}
+
+.font-script-iast {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  font-optical-sizing: auto;
+}
+
+.font-script-devanagari {
+  font-family:
+    'Tiro Devanagari Sanskrit',
+    'Noto Serif Devanagari',
+    'Kokila',
+    'Kohinoor Devanagari',
+    'Nirmala UI',
+    'Mangal',
+    serif;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+.font-script-bangla {
+  font-family:
+    'Tiro Bangla',
+    'Noto Serif Bengali',
+    'Kohinoor Bangla',
+    'Shonar Bangla',
+    'Nirmala UI',
+    'Vrinda',
+    serif;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+/* Wordmark calligraphic initial J + balanced T */
+.wordmark-j {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.48em;
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  color: var(--accent-primary);
+  display: inline-block;
+  transform: translateY(0.06em);
+}
+
+.wordmark-t {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.12em;
+  color: var(--accent-gold);
+}
+
+/* Adaptive Glassmorphism Counter Button */
+.japa-counter-btn {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg-lite);
+  box-shadow:
+    0 14px 28px -10px rgba(30, 73, 81, 0.42),
+    inset 0 1.5px 1px var(--glass-rim),
+    inset 0 -3px 8px rgba(18, 42, 47, 0.28);
+  border: 1.5px solid rgba(252, 249, 242, 0.44);
+  transition:
+    transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms ease;
+  will-change: transform;
+  touch-action: manipulation;
+}
+
+.japa-counter-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  pointer-events: none;
+}
+
+.japa-counter-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.japa-counter-btn--glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+}
+
+.japa-counter-btn:active {
+  transform: scale(0.965);
+  box-shadow:
+    0 6px 18px -6px rgba(30, 73, 81, 0.4),
+    inset 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+@keyframes tapRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.tap-ripple {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 252, 240, 0.55) 0%,
+    rgba(255, 252, 240, 0) 72%
+  );
+  pointer-events: none;
+  animation: tapRipple 0.48s ease-out forwards;
+}
+
+/* Pada-by-pada synchronized lyric progression */
+.pada-line {
+  position: relative;
+  border-radius: 0.875rem;
+  transition:
+    color 300ms ease,
+    opacity 300ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease;
+}
+
+.pada-line--active {
+  color: var(--ink-primary);
+  opacity: 1;
+  transform: translateY(-1px) scale(1.018);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(182, 141, 64, 0.11) 0%,
+    transparent 74%
+  );
+}
+
+.pada-line--active .pada-text {
+  color: var(--accent-primary-deep);
+  font-weight: 600;
+  text-shadow: 0 1px 18px var(--accent-gold-soft);
+}
+
+.pada-line--inactive {
+  color: var(--ink-muted);
+  opacity: 0.56;
+  font-weight: 500;
+}
+
+.pada-progress-track {
+  height: 2px;
+  width: 100%;
+  max-width: 240px;
+  margin: 4px auto 0;
+  border-radius: 9999px;
+  background: rgba(182, 141, 64, 0.16);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.pada-line--active .pada-progress-track {
+  opacity: 1;
+}
+
+.pada-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-primary));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* GPU-only ambient mandala & Vayu wind animations */
+@keyframes mandala-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mandala-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes surya-breathe {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes vayu-drift-top {
+  0%,
+  100% {
+    transform: translateX(0px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateX(1.6px);
+    opacity: 1;
+  }
+}
+
+@keyframes vayu-drift-mid {
+  0%,
+  100% {
+    transform: translateX(-0.4px);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(2.2px);
+    opacity: 0.84;
+  }
+}
+
+@keyframes vayu-drift-bot {
+  0%,
+  100% {
+    transform: translateX(0px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateX(1.2px);
+    opacity: 0.98;
+  }
+}
+
+.mandala-spin {
+  transform-origin: center;
+  transform-box: view-box;
+  will-change: transform;
+}
+
+.mandala-layer-surya-outer {
+  animation: mandala-cw 80s linear infinite;
+}
+
+.mandala-layer-surya-mid {
+  animation: mandala-ccw 55s linear infinite;
+}
+
+.mandala-layer-surya-core {
+  animation: surya-breathe 6s ease-in-out infinite;
+}
+
+.mandala-layer-padma-outer {
+  animation: mandala-cw 110s linear infinite;
+}
+
+.mandala-layer-padma-inner {
+  animation: mandala-ccw 85s linear infinite;
+}
+
+.mandala-layer-padma-core {
+  animation: surya-breathe 8s ease-in-out infinite;
+}
+
+.vayu-curve {
+  will-change: transform, opacity;
+}
+
+.vayu-curve-top {
+  animation: vayu-drift-top 3.8s ease-in-out infinite;
+}
+
+.vayu-curve-mid {
+  animation: vayu-drift-mid 3.1s ease-in-out infinite 0.35s;
+}
+
+.vayu-curve-bot {
+  animation: vayu-drift-bot 4.2s ease-in-out infinite 0.7s;
+}
+
+.vayu-trigger:hover .vayu-curve-mid {
+  animation-duration: 1.5s;
+}
+
+[data-reduced-effects='true'] .mandala-spin,
+[data-reduced-effects='true'] .vayu-curve,
+[data-reduced-effects='true'] .tap-ripple {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .japa-counter-btn,
+  .pada-line,
+  .mandala-spin,
+  .vayu-curve,
+  .tap-ripple {
+    transition: none !important;
+    animation: none !important;
+    animation-play-state: paused !important;
+  }
+}

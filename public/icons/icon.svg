@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#FCF9F2" />
+      <stop offset="100%" stop-color="#EFE5D2" />
+    </radialGradient>
+    <radialGradient id="bead" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E7C983" />
+      <stop offset="55%" stop-color="#B68D40" />
+      <stop offset="100%" stop-color="#70511B" />
+    </radialGradient>
+    <linearGradient id="teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3C7C88" />
+      <stop offset="100%" stop-color="#224E57" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="256" cy="264" r="154" fill="none" stroke="url(#teal)" stroke-width="6" stroke-dasharray="6 14" opacity="0.55" />
+  <circle cx="256" cy="110" r="26" fill="url(#bead)" />
+  <circle cx="256" cy="80" r="8" fill="#2F6670" />
+  <circle cx="365" cy="155" r="16" fill="url(#teal)" />
+  <circle cx="410" cy="264" r="16" fill="url(#teal)" />
+  <circle cx="365" cy="373" r="16" fill="url(#teal)" />
+  <circle cx="256" cy="418" r="16" fill="url(#teal)" />
+  <circle cx="147" cy="373" r="16" fill="url(#teal)" />
+  <circle cx="102" cy="264" r="16" fill="url(#teal)" />
+  <circle cx="147" cy="155" r="16" fill="url(#teal)" />
+  <text x="256" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="118" font-weight="600" fill="#243238">J</text>
+</svg>
