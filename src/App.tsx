@@ -144,9 +144,9 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation menu"
-              className="vayu-trigger -ml-1.5 p-2 rounded-xl text-[var(--ink-primary)] hover:bg-[var(--bg-surface-muted)] transition-colors cursor-pointer"
+              className="vayu-trigger -ml-2 p-2 rounded-xl text-[var(--ink-primary)] hover:bg-[var(--bg-surface-muted)] transition-colors cursor-pointer"
             >
-              <VayuMenuIcon className="w-6 h-5" />
+              <VayuMenuIcon className="w-8 h-7" />
             </button>
 
             <button

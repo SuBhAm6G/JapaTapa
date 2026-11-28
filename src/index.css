@@ -416,11 +416,11 @@
 @keyframes vayu-drift-top {
   0%,
   100% {
-    transform: translateX(0px);
-    opacity: 0.9;
+    transform: translateX(-1.5px);
+    opacity: 0.72;
   }
   50% {
-    transform: translateX(1.6px);
+    transform: translateX(3.2px);
     opacity: 1;
   }
 }
@@ -428,24 +428,24 @@
 @keyframes vayu-drift-mid {
   0%,
   100% {
-    transform: translateX(-0.4px);
+    transform: translateX(-2px) scaleX(0.96);
     opacity: 1;
   }
   50% {
-    transform: translateX(2.2px);
-    opacity: 0.84;
+    transform: translateX(4px) scaleX(1.04);
+    opacity: 0.78;
   }
 }
 
 @keyframes vayu-drift-bot {
   0%,
   100% {
-    transform: translateX(0px);
-    opacity: 0.8;
+    transform: translateX(-1px);
+    opacity: 0.68;
   }
   50% {
-    transform: translateX(1.2px);
-    opacity: 0.98;
+    transform: translateX(2.8px);
+    opacity: 1;
   }
 }
 
@@ -456,43 +456,45 @@
 }
 
 .mandala-layer-surya-outer {
-  animation: mandala-cw 80s linear infinite;
+  animation: mandala-cw 36s linear infinite;
 }
 
 .mandala-layer-surya-mid {
-  animation: mandala-ccw 55s linear infinite;
+  animation: mandala-ccw 24s linear infinite;
 }
 
 .mandala-layer-surya-core {
-  animation: surya-breathe 6s ease-in-out infinite;
+  animation: surya-breathe 4.5s ease-in-out infinite;
 }
 
 .mandala-layer-padma-outer {
-  animation: mandala-cw 110s linear infinite;
+  animation: mandala-cw 42s linear infinite;
 }
 
 .mandala-layer-padma-inner {
-  animation: mandala-ccw 85s linear infinite;
+  animation: mandala-ccw 28s linear infinite;
 }
 
 .mandala-layer-padma-core {
-  animation: surya-breathe 8s ease-in-out infinite;
+  animation: surya-breathe 5s ease-in-out infinite;
 }
 
 .vayu-curve {
+  transform-origin: left center;
+  transform-box: fill-box;
   will-change: transform, opacity;
 }
 
 .vayu-curve-top {
-  animation: vayu-drift-top 3.8s ease-in-out infinite;
+  animation: vayu-drift-top 2.6s ease-in-out infinite;
 }
 
 .vayu-curve-mid {
-  animation: vayu-drift-mid 3.1s ease-in-out infinite 0.35s;
+  animation: vayu-drift-mid 2.2s ease-in-out infinite 0.25s;
 }
 
 .vayu-curve-bot {
-  animation: vayu-drift-bot 4.2s ease-in-out infinite 0.7s;
+  animation: vayu-drift-bot 2.9s ease-in-out infinite 0.5s;
 }
 
 .vayu-trigger:hover .vayu-curve-mid {
