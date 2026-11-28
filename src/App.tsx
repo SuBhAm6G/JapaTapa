@@ -191,7 +191,7 @@ export const App: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <main className="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 pt-5 pb-6">
+      <main className="relative z-10 flex-1 flex flex-col w-full max-w-4xl mx-auto px-4 pt-5 pb-3">
         {activeView === 'practice' && activeMantraId === 'gayatri-mantra' && (
           <GayatriPreviewView
             onReturnToKrishna={() => setActiveMantraId('krishna-klesha-nashaya')}
@@ -203,6 +203,10 @@ export const App: React.FC = () => {
             preferences={preferences}
             recoverableSession={recoverableSession}
             onClearRecoverable={() => setRecoverableSession(null)}
+            onInterruptActiveSession={(snapshot) => {
+              setRecoverableSession(snapshot);
+              setIsSessionActive(false);
+            }}
             onSessionSaved={handleSessionSaved}
             activeSessionRef={activeSessionControlRef}
             onSessionActiveChange={setIsSessionActive}

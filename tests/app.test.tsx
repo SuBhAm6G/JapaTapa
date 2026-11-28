@@ -148,7 +148,14 @@ describe('JapaTapa integration flows', () => {
       await user.click(
         screen.getByRole('button', { name: /Return to Krishna Klesha Nashaya/i }),
       );
-      expect(screen.getByText('Kṛṣṇāya Vāsudevāya')).toBeInTheDocument();
+
+      // Returning after interrupting active session initiates Resume Unfinished Practice
+      expect(await screen.findByText(/Resume Unfinished Practice/i)).toBeInTheDocument();
+      expect(screen.getByText(/1\/3 chants/i)).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: /Resume Session/i }));
+      expect(
+        screen.getByRole('button', { name: /Count chant\. 1 of 3 completed/i }),
+      ).toBeInTheDocument();
     } finally {
       nowSpy.mockRestore();
       rafSpy.mockRestore();

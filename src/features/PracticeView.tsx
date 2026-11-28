@@ -33,6 +33,7 @@ interface PracticeViewProps {
   readonly preferences: UserPreferences;
   readonly recoverableSession: ActiveSessionState | null;
   readonly onClearRecoverable: () => void;
+  readonly onInterruptActiveSession: (snapshot: ActiveSessionState) => void;
   readonly onSessionSaved: (record: JapaSessionRecord) => Promise<void>;
   readonly activeSessionRef: React.RefObject<{
     isActive: boolean;
@@ -53,6 +54,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   preferences,
   recoverableSession,
   onClearRecoverable,
+  onInterruptActiveSession,
   onSessionSaved,
   activeSessionRef,
   onSessionActiveChange,
@@ -86,11 +88,29 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const lastTapTsRef = useRef(0);
   const activeSessionLatestRef = useRef<ActiveSessionState | null>(null);
   const elapsedMsRef = useRef(0);
+  const onInterruptRef = useRef(onInterruptActiveSession);
 
   useEffect(() => {
     activeSessionLatestRef.current = activeSession;
     elapsedMsRef.current = elapsedMs;
-  }, [activeSession, elapsedMs]);
+    onInterruptRef.current = onInterruptActiveSession;
+  }, [activeSession, elapsedMs, onInterruptActiveSession]);
+
+  // Preserve unfinished session cleanly if practitioner navigates away (e.g. Sidebar -> Gayatri / Stats)
+  useEffect(() => {
+    return () => {
+      const current = activeSessionLatestRef.current;
+      if (!current) return;
+      const snapshot: ActiveSessionState = {
+        ...current,
+        elapsedActiveMs: Math.round(elapsedMsRef.current),
+        lastUpdatedAt: new Date().toISOString(),
+        isPaused: true,
+      };
+      void saveActiveSession(snapshot).catch(() => undefined);
+      onInterruptRef.current(snapshot);
+    };
+  }, []);
 
   useEffect(() => {
     onSessionActiveChange(activeSession !== null);
@@ -633,7 +653,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   // ACTIVE PRACTICE CANVAS
   // =========================================================================
   return (
-    <div className="w-full max-w-xl mx-auto flex flex-col items-center space-y-4 pb-4">
+    <div className="w-full max-w-2xl mx-auto flex-1 flex flex-col items-center space-y-4 pb-2">
       {/* Screen reader polite milestone announcements */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {milestoneAnnouncement}
@@ -753,7 +773,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       </div>
 
-      {/* Lower-Canvas Tap Zone + Adaptive Glassmorphism Counter Button */}
+      {/* Widened Lower-Canvas Tap Zone + Adaptive Glassmorphism Counter Button */}
       <div
         data-testid="dhyana-tap-zone"
         onClick={() => {
@@ -761,7 +781,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             advanceChant('manual');
           }
         }}
-        className={`w-full max-w-md rounded-3xl border border-dashed py-6 px-4 flex flex-col items-center justify-center transition-colors ${
+        className={`w-full flex-1 min-h-[190px] sm:min-h-[220px] rounded-3xl border border-dashed py-8 px-6 flex flex-col items-center justify-center transition-colors ${
           eyesClosedEnabled
             ? 'border-[var(--border-gold)] bg-[var(--bg-surface)]/45 cursor-pointer'
             : 'border-transparent'

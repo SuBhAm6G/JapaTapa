@@ -5,8 +5,11 @@ interface WindowWithWebkitAudio {
   webkitAudioContext?: typeof AudioContext;
 }
 
+const MASTER_AMPLIFICATION = 3.0;
+
 class ProceduralAudioEngine {
   private ctx: AudioContext | null = null;
+  private outputBus: AudioNode | null = null;
   private noiseBuffer: AudioBuffer | null = null;
 
   private getOrCreateContext(): AudioContext | null {
@@ -17,8 +20,27 @@ class ProceduralAudioEngine {
     const AudioCtx = audioWin.AudioContext ?? audioWin.webkitAudioContext;
     if (!AudioCtx) return null;
 
-    this.ctx = new AudioCtx();
+    const ctx = new AudioCtx();
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(MASTER_AMPLIFICATION, ctx.currentTime);
+
+    const compressor = ctx.createDynamicsCompressor();
+    compressor.threshold.setValueAtTime(-6, ctx.currentTime);
+    compressor.knee.setValueAtTime(12, ctx.currentTime);
+    compressor.ratio.setValueAtTime(6, ctx.currentTime);
+    compressor.attack.setValueAtTime(0.002, ctx.currentTime);
+    compressor.release.setValueAtTime(0.12, ctx.currentTime);
+
+    masterGain.connect(compressor);
+    compressor.connect(ctx.destination);
+
+    this.ctx = ctx;
+    this.outputBus = masterGain;
     return this.ctx;
+  }
+
+  private getOutputDestination(ctx: AudioContext): AudioNode {
+    return this.outputBus ?? ctx.destination;
   }
 
   private getNoiseBuffer(ctx: AudioContext): AudioBuffer {
@@ -70,6 +92,8 @@ class ProceduralAudioEngine {
   }
 
   private playWoodenBead(ctx: AudioContext, now: number): void {
+    const dest = this.getOutputDestination(ctx);
+
     // 1. Short filtered wood-tap transient
     const noise = ctx.createBufferSource();
     noise.buffer = this.getNoiseBuffer(ctx);
@@ -86,7 +110,7 @@ class ProceduralAudioEngine {
 
     noise.connect(filter);
     filter.connect(noiseGain);
-    noiseGain.connect(ctx.destination);
+    noiseGain.connect(dest);
 
     noise.start(now);
     noise.stop(now + 0.03);
@@ -103,13 +127,14 @@ class ProceduralAudioEngine {
     bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
 
     osc.connect(bodyGain);
-    bodyGain.connect(ctx.destination);
+    bodyGain.connect(dest);
 
     osc.start(now);
     osc.stop(now + 0.075);
   }
 
   private playBrassChime(ctx: AudioContext, now: number): void {
+    const dest = this.getOutputDestination(ctx);
     const partials: ReadonlyArray<{ freq: number; amp: number; decay: number }> = [
       { freq: 880, amp: 0.14, decay: 0.58 },
       { freq: 1324, amp: 0.08, decay: 0.44 },
@@ -127,7 +152,7 @@ class ProceduralAudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
 
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(dest);
 
       osc.start(now);
       osc.stop(now + p.decay + 0.02);
@@ -135,6 +160,7 @@ class ProceduralAudioEngine {
   }
 
   private playTempleBell(ctx: AudioContext, now: number): void {
+    const dest = this.getOutputDestination(ctx);
     const partials: ReadonlyArray<{ freq: number; amp: number; decay: number }> = [
       { freq: 528, amp: 0.18, decay: 1.25 },
       { freq: 1054, amp: 0.09, decay: 0.88 },
@@ -153,7 +179,7 @@ class ProceduralAudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
 
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(dest);
 
       osc.start(now);
       osc.stop(now + p.decay + 0.03);
