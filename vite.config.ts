@@ -12,7 +12,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/icon.svg', 'icons/icon-maskable.svg'],
+      includeAssets: ['favicon.svg', 'favicon.ico', 'icons/icon.svg', 'icons/icon-maskable.svg'],
       manifest: {
         name: 'JapaTapa — Mindful Japa Companion',
         short_name: 'JapaTapa',
@@ -40,7 +40,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,woff2,woff,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,ico,woff2,woff,webmanifest}'],
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,

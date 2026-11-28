@@ -1,24 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
-      <stop offset="0%" stop-color="#2F6670" />
-      <stop offset="100%" stop-color="#1E454C" />
+    <radialGradient id="jtBgM" cx="38%" cy="32%" r="74%">
+      <stop offset="0%" stop-color="#3C7E8A" />
+      <stop offset="58%" stop-color="#275861" />
+      <stop offset="100%" stop-color="#173A41" />
     </radialGradient>
-    <radialGradient id="bead" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#F2DBA4" />
-      <stop offset="60%" stop-color="#B68D40" />
-      <stop offset="100%" stop-color="#6F4F19" />
+    <radialGradient id="jtGoldM" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FFF5D4" />
+      <stop offset="42%" stop-color="#E7C26B" />
+      <stop offset="100%" stop-color="#A87A28" />
     </radialGradient>
+    <linearGradient id="jtCrestM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7" />
+      <stop offset="55%" stop-color="#F3DFAA" />
+      <stop offset="100%" stop-color="#D4A64A" />
+    </linearGradient>
   </defs>
-  <rect width="512" height="512" fill="url(#bg)" />
-  <circle cx="256" cy="264" r="126" fill="none" stroke="#F7F2E8" stroke-width="5" stroke-dasharray="5 12" opacity="0.45" />
-  <circle cx="256" cy="138" r="22" fill="url(#bead)" />
-  <circle cx="345" cy="175" r="13" fill="#F7F2E8" opacity="0.88" />
-  <circle cx="382" cy="264" r="13" fill="#F7F2E8" opacity="0.88" />
-  <circle cx="345" cy="353" r="13" fill="#F7F2E8" opacity="0.88" />
-  <circle cx="256" cy="390" r="13" fill="#F7F2E8" opacity="0.88" />
-  <circle cx="167" cy="353" r="13" fill="#F7F2E8" opacity="0.88" />
-  <circle cx="130" cy="264" r="13" fill="#F7F2E8" opacity="0.88" />
-  <circle cx="167" cy="175" r="13" fill="#F7F2E8" opacity="0.88" />
-  <text x="256" y="292" text-anchor="middle" font-family="Georgia, serif" font-size="104" font-weight="600" fill="#FCF9F2">J</text>
+
+  <rect width="512" height="512" fill="url(#jtBgM)" />
+  <circle
+    cx="256"
+    cy="256"
+    r="138"
+    fill="none"
+    stroke="#E7C26B"
+    stroke-opacity="0.45"
+    stroke-width="6"
+  />
+
+  <circle cx="256" cy="118" r="16" fill="url(#jtGoldM)" />
+  <circle cx="353" cy="158" r="14" fill="url(#jtGoldM)" />
+  <circle cx="394" cy="256" r="14" fill="url(#jtGoldM)" />
+  <circle cx="353" cy="354" r="14" fill="url(#jtGoldM)" />
+  <circle cx="256" cy="394" r="14" fill="url(#jtGoldM)" />
+  <circle cx="159" cy="354" r="14" fill="url(#jtGoldM)" />
+  <circle cx="118" cy="256" r="14" fill="url(#jtGoldM)" />
+  <circle cx="159" cy="158" r="14" fill="url(#jtGoldM)" />
+
+  <path
+    d="M256 164C272 190 272 214 256 230C240 214 240 190 256 164Z"
+    fill="url(#jtCrestM)"
+  />
+  <path
+    d="M214 196C234 203 247 218 249 234C229 231 214 218 214 196Z"
+    fill="#F3DFAA"
+    fill-opacity="0.88"
+  />
+  <path
+    d="M298 196C278 203 265 218 263 234C283 231 298 218 298 196Z"
+    fill="#F3DFAA"
+    fill-opacity="0.88"
+  />
+  <path
+    d="M273 246V304C273 332 252 350 225 350C205 350 191 338 191 322C191 310 200 302 210 302C219 302 226 309 226 317C226 323 222 328 216 329C220 331 224 332 228 332C242 332 250 321 250 303V246H273Z"
+    fill="url(#jtCrestM)"
+  />
 </svg>
