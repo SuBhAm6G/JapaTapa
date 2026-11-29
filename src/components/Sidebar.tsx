@@ -31,7 +31,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <div className="fixed inset-0 z-50 flex" role="presentation">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#1B2529]/22 transition-opacity"
+        className="fixed inset-0 bg-[#1B2529]/16 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -51,7 +51,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
+            className="liquid-btn rounded-lg border border-transparent px-2.5 py-1.5 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
           >
             Close
           </button>
@@ -137,7 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
 
         {/* 3. Bottom-Anchored Settings */}
-        <div className="border-t border-[var(--border-subtle)] p-4 bg-[var(--bg-surface-muted)]/45">
+        <div className="border-t border-[var(--border-subtle)] p-4 bg-[var(--bg-surface-muted)]/75">
           <button
             type="button"
             onClick={() => {

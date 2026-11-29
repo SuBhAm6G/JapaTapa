@@ -692,19 +692,52 @@
   pointer-events: none;
 }
 
-/* Bright airy Liquid Glass for Navigation Drawer (avoids dark-backdrop dimming) */
+/* Bright airy Liquid Glass for Navigation Drawer (2x lower transparency across drawer & items) */
 [data-enhanced-effects='true'] .celestial-drawer {
   background: linear-gradient(
     160deg,
-    rgba(255, 254, 250, 0.78) 0%,
-    rgba(252, 249, 242, 0.64) 100%
+    rgba(255, 254, 250, 0.9) 0%,
+    rgba(252, 249, 242, 0.84) 100%
   ) !important;
-  backdrop-filter: blur(22px) saturate(145%) brightness(1.06);
-  -webkit-backdrop-filter: blur(22px) saturate(145%) brightness(1.06);
-  border-right-color: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(22px) saturate(135%) brightness(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(135%) brightness(1.04);
+  border-right-color: rgba(255, 255, 255, 0.82) !important;
   box-shadow:
     14px 0 36px -12px rgba(20, 48, 54, 0.16),
-    inset -1.5px 0 1px rgba(255, 255, 255, 0.85);
+    inset -1.5px 0 1px rgba(255, 255, 255, 0.9);
+}
+
+[data-enhanced-effects='true'] .celestial-drawer .liquid-btn {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+}
+
+[data-enhanced-effects='true'] .celestial-drawer .liquid-btn:hover {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.62) 100%
+  ) !important;
+}
+
+[data-enhanced-effects='true'] .celestial-drawer .liquid-btn--selected {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(214, 234, 236, 0.58) 100%
+  ) !important;
+}
+
+[data-enhanced-effects='true'] .celestial-drawer .liquid-btn-primary {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 122, 132, 0.88) 0%,
+    rgba(34, 82, 92, 0.92) 100%
+  ) !important;
 }
 
 /* Keep direct interactive children above the pointer sheen overlay */
