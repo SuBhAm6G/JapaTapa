@@ -50,7 +50,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
         <button
           type="button"
           onClick={onBackToPractice}
-          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-primary)] cursor-pointer"
+          className="liquid-btn rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-primary)] cursor-pointer"
         >
           Back to Practice
         </button>
@@ -58,7 +58,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
 
       {/* Streak & Lifetime Metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs">
+        <div className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
             Current Streak
           </div>
@@ -68,7 +68,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs">
+        <div className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
             Longest Streak
           </div>
@@ -78,7 +78,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs">
+        <div className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
             Lifetime Chants
           </div>
@@ -88,7 +88,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs">
+        <div className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-xs">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
             Full Malas · Time
           </div>
@@ -108,7 +108,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
       {/* Session History */}
       <section
         aria-label="Session history"
-        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-[var(--shadow-soft)]"
+        className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-[var(--shadow-soft)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h2 className="font-display-serif text-xl font-bold text-[var(--ink-primary)]">

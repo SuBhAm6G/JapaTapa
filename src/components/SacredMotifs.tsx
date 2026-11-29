@@ -1,14 +1,21 @@
 import React from 'react';
 
+interface MotifsProps {
+  readonly enhancedEffects?: boolean;
+}
+
 /**
  * Layered (<15KB) inline SVG botanical & spiritual motifs for Krishna Klesha Nashaya:
  * Top-left Tulasi vine & Parijat buds, top-right Mayur Pankh (peacock feather) & Parijat,
  * bottom-left Kadamba spheres, Aparajita & Venu (flute), bottom-right Kamala lotus & Yamuna ripples.
+ * In Celestial mode, adds subtle rising Dhupa (sacred incense) wisps and micro-parallax depth.
  */
-export const KrishnaThemeMotifs: React.FC = () => {
+export const KrishnaThemeMotifs: React.FC<MotifsProps> = ({ enhancedEffects = false }) => {
   return (
     <div
-      className="pointer-events-none fixed inset-0 overflow-hidden select-none z-0"
+      className={`pointer-events-none fixed inset-0 overflow-hidden select-none z-0 ${
+        enhancedEffects ? 'parallax-layer-bg' : ''
+      }`}
       aria-hidden="true"
     >
       {/* Top-left: Delicate Tulasi vine & Parijat blossoms */}
@@ -188,6 +195,43 @@ export const KrishnaThemeMotifs: React.FC = () => {
           <ellipse cx="0" cy="9" rx="22" ry="4.5" fill="#5E7E6C" fillOpacity="0.32" />
         </g>
       </svg>
+
+      {/* Celestial Mode Only: Rising Sacred Incense (Dhupa) Wisps */}
+      {enhancedEffects && (
+        <>
+          <svg
+            viewBox="0 0 120 240"
+            className="dhupa-wisp-left absolute bottom-0 left-3 w-24 h-48 opacity-[0.18]"
+            fill="none"
+          >
+            <path
+              d="M44 236C28 192 64 162 42 118C24 82 58 46 38 10"
+              stroke="var(--accent-gold)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M56 236C72 198 38 158 60 112C76 78 48 44 64 14"
+              stroke="var(--accent-primary)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeOpacity="0.7"
+            />
+          </svg>
+          <svg
+            viewBox="0 0 120 240"
+            className="dhupa-wisp-right absolute bottom-0 right-3 w-24 h-48 opacity-[0.18]"
+            fill="none"
+          >
+            <path
+              d="M72 236C88 194 52 158 74 114C92 78 58 44 76 12"
+              stroke="var(--accent-gold)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          </svg>
+        </>
+      )}
     </div>
   );
 };
@@ -195,10 +239,12 @@ export const KrishnaThemeMotifs: React.FC = () => {
 /**
  * Soft ambient corner glow for Gayatri Mantra theme (paired with the centerpiece SuryaMandalaCenterpiece).
  */
-export const SuryaMandalaWatermark: React.FC = () => {
+export const SuryaMandalaWatermark: React.FC<MotifsProps> = ({ enhancedEffects = false }) => {
   return (
     <div
-      className="pointer-events-none fixed inset-0 overflow-hidden select-none z-0"
+      className={`pointer-events-none fixed inset-0 overflow-hidden select-none z-0 ${
+        enhancedEffects ? 'parallax-layer-bg' : ''
+      }`}
       aria-hidden="true"
     >
       <svg
@@ -209,6 +255,20 @@ export const SuryaMandalaWatermark: React.FC = () => {
         <circle cx="140" cy="80" r="74" stroke="#D99326" strokeWidth="1" strokeDasharray="3 6" />
         <circle cx="140" cy="80" r="46" stroke="#C46A1C" strokeWidth="0.9" />
       </svg>
+      {enhancedEffects && (
+        <svg
+          viewBox="0 0 120 240"
+          className="dhupa-wisp-left absolute bottom-0 left-4 w-24 h-48 opacity-[0.18]"
+          fill="none"
+        >
+          <path
+            d="M48 236C32 192 66 160 44 116C28 82 58 46 42 12"
+            stroke="var(--accent-gold)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      )}
     </div>
   );
 };

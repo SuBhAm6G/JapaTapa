@@ -53,7 +53,7 @@ export const VardhanaModal: React.FC<VardhanaModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="vardhana-title"
-        className="w-full max-w-md rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
+        className="celestial-glass w-full max-w-md rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto"
       >
         <div className="text-center mb-5">
           <div
@@ -89,7 +89,7 @@ export const VardhanaModal: React.FC<VardhanaModalProps> = ({
         </div>
 
         {/* Extend Session (Vardhana) Controls */}
-        <div className="rounded-2xl bg-[var(--bg-surface-muted)] p-4 mb-5">
+        <div className="liquid-pill-track rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-4 mb-5">
           <h3 className="text-xs font-semibold uppercase tracking-wider mb-2.5 text-center text-[var(--ink-secondary)]">
             Extend Session (Vardhana)
           </h3>
@@ -100,7 +100,7 @@ export const VardhanaModal: React.FC<VardhanaModalProps> = ({
                 key={inc}
                 type="button"
                 onClick={() => onExtend(inc)}
-                className={`py-2 rounded-xl text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:bg-[var(--accent-primary-soft)] transition-colors cursor-pointer ${
+                className={`liquid-btn py-2 rounded-xl text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:bg-[var(--accent-primary-soft)] transition-colors cursor-pointer ${
                   inc === 108 ? 'text-[var(--accent-primary)]' : 'text-[var(--ink-primary)]'
                 }`}
               >
@@ -125,11 +125,11 @@ export const VardhanaModal: React.FC<VardhanaModalProps> = ({
                   setCustomError(null);
                 }}
                 placeholder="Custom (+3, +6...)"
-                className="flex-1 h-9 px-3 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] bg-white/75 text-[var(--ink-primary)]"
+                className="liquid-input flex-1 h-9 px-3 rounded-xl text-xs font-semibold border border-[var(--border-subtle)] bg-white/75 text-[var(--ink-primary)]"
               />
               <button
                 type="submit"
-                className="px-3.5 h-9 rounded-xl text-xs font-semibold bg-[var(--accent-gold)] text-[#FFFDF8] hover:opacity-95 transition-opacity cursor-pointer shrink-0"
+                className="liquid-btn-gold px-3.5 h-9 rounded-xl text-xs font-semibold bg-[var(--accent-gold)] text-[#FFFDF8] hover:opacity-95 transition-opacity cursor-pointer shrink-0"
               >
                 Extend
               </button>
@@ -145,7 +145,7 @@ export const VardhanaModal: React.FC<VardhanaModalProps> = ({
         <button
           type="button"
           onClick={onFinishAndSave}
-          className="w-full py-3.5 rounded-full text-sm font-semibold bg-[var(--accent-primary)] text-[#FCF9F2] shadow-sm hover:bg-[var(--accent-primary-deep)] transition-all active:scale-[0.98] cursor-pointer"
+          className="liquid-btn-primary w-full py-3.5 rounded-full text-sm font-semibold bg-[var(--accent-primary)] text-[#FCF9F2] shadow-sm hover:bg-[var(--accent-primary-deep)] transition-all active:scale-[0.98] cursor-pointer"
         >
           Finish &amp; Save Session
         </button>

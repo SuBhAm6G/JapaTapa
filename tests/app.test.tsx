@@ -18,8 +18,10 @@ describe('JapaTapa integration flows', () => {
     try {
       render(<App />);
 
-      // Footer signature check
-      expect(screen.getByText('made by SuBhAm Dhar')).toBeInTheDocument();
+      // Footer signature + GitHub hyperlink check
+      const footerLink = screen.getByRole('link', { name: 'made by SuBhAm Dhar' });
+      expect(footerLink).toBeInTheDocument();
+      expect(footerLink).toHaveAttribute('href', 'https://github.com/SuBhAm6G');
 
       // Ensure no generic bottom navigation bar exists
       expect(screen.queryByRole('navigation', { name: /bottom/i })).not.toBeInTheDocument();
@@ -160,6 +162,49 @@ describe('JapaTapa integration flows', () => {
       nowSpy.mockRestore();
       rafSpy.mockRestore();
       cancelSpy.mockRestore();
+    }
+  });
+
+  it('keeps Auto off Celestial mode and triggers soothing celebration graphics when Celestial mode is opted in', async () => {
+    const user = userEvent.setup();
+    let fakeNow = 1000;
+    const nowSpy = vi.spyOn(performance, 'now').mockImplementation(() => fakeNow);
+
+    try {
+      const { container } = render(<App />);
+
+      // Auto mode must never enable enhanced effects
+      const rootEl = container.querySelector('[data-enhanced-effects]');
+      expect(rootEl).toHaveAttribute('data-enhanced-effects', 'false');
+
+      // Opt into Liquid Glass (High-End Devices) manually via Settings
+      await user.click(screen.getByRole('button', { name: /Open navigation menu/i }));
+      await user.click(screen.getByRole('button', { name: /Settings/i }));
+      await user.selectOptions(
+        screen.getByLabelText(/Glass Quality & Performance Mode/i),
+        'enhanced',
+      );
+      expect(rootEl).toHaveAttribute('data-enhanced-effects', 'true');
+      expect(screen.getByTestId('liquid-ambient-backdrop')).toBeInTheDocument();
+
+      // Return to Practice, start a 3-chant session, verify Dhyana vignette & soothing completion celebration
+      await user.click(screen.getByRole('button', { name: /Back to Practice/i }));
+      await user.click(screen.getByRole('button', { name: '3' }));
+      await user.click(screen.getByRole('button', { name: /Begin Practice/i }));
+
+      expect(screen.getByTestId('dhyana-vignette')).toBeInTheDocument();
+
+      const btn = screen.getByRole('button', { name: /Count chant\./i });
+      fakeNow = 1300;
+      await user.click(btn);
+      fakeNow = 1600;
+      await user.click(btn);
+      fakeNow = 1900;
+      await user.click(btn);
+
+      expect(await screen.findByTestId('celestial-celebration')).toBeInTheDocument();
+    } finally {
+      nowSpy.mockRestore();
     }
   });
 });

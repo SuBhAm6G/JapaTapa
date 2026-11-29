@@ -31,7 +31,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <div className="fixed inset-0 z-50 flex" role="presentation">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#1B2529]/45 transition-opacity"
+        className="fixed inset-0 bg-[#1B2529]/22 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -42,7 +42,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label="JapaTapa Navigation"
-        className="relative z-10 flex flex-col w-72 max-w-[84vw] h-full bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] shadow-2xl"
+        className="celestial-drawer relative z-10 flex flex-col w-72 max-w-[84vw] h-full bg-[var(--bg-surface)] border-r border-[var(--border-subtle)] shadow-2xl"
       >
         {/* Top Drawer Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)]">
@@ -78,8 +78,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       }}
                       className={`w-full text-left rounded-xl px-3.5 py-2.5 transition-colors cursor-pointer border ${
                         isSelected
-                          ? 'bg-[var(--accent-primary-soft)] border-[var(--accent-primary)]/30 text-[var(--ink-primary)]'
-                          : 'border-transparent hover:bg-[var(--bg-surface-muted)] text-[var(--ink-secondary)]'
+                          ? 'liquid-btn--selected bg-[var(--accent-primary-soft)] border-[var(--accent-primary)]/30 text-[var(--ink-primary)]'
+                          : 'liquid-btn border-transparent hover:bg-[var(--bg-surface-muted)] text-[var(--ink-secondary)]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -120,8 +120,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }}
               className={`w-full text-left rounded-xl px-3.5 py-2.5 transition-colors cursor-pointer border flex items-center justify-between ${
                 activeView === 'stats'
-                  ? 'bg-[var(--accent-primary-soft)] border-[var(--accent-primary)]/30 text-[var(--ink-primary)]'
-                  : 'border-transparent hover:bg-[var(--bg-surface-muted)] text-[var(--ink-secondary)]'
+                  ? 'liquid-btn--selected bg-[var(--accent-primary-soft)] border-[var(--accent-primary)]/30 text-[var(--ink-primary)]'
+                  : 'liquid-btn border-transparent hover:bg-[var(--bg-surface-muted)] text-[var(--ink-secondary)]'
               }`}
             >
               <div>
@@ -146,8 +146,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }}
             className={`w-full text-left rounded-xl px-3.5 py-2.5 transition-colors cursor-pointer border flex items-center justify-between ${
               activeView === 'settings'
-                ? 'bg-[var(--accent-primary)] text-[#FCF9F2] border-transparent'
-                : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]/40'
+                ? 'liquid-btn-primary bg-[var(--accent-primary)] text-[#FCF9F2] border-transparent'
+                : 'liquid-btn bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]/40'
             }`}
           >
             <div>

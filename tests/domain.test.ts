@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  GlassModeSchema,
   MANTRA_REGISTRY,
   PACE_CONFIG,
   buildHeatmapGrid,
@@ -155,5 +156,11 @@ describe('Local-timezone streaks & heatmap aggregation', () => {
     expect(matchingCell).toBeDefined();
     expect(matchingCell?.chants).toBe(108);
     expect(matchingCell?.level).toBe(4);
+  });
+
+  it('validates enhanced GlassMode in schema', () => {
+    expect(GlassModeSchema.safeParse('enhanced').success).toBe(true);
+    expect(GlassModeSchema.safeParse('auto').success).toBe(true);
+    expect(GlassModeSchema.safeParse('invalid-mode').success).toBe(false);
   });
 });

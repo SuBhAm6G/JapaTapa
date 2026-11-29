@@ -198,14 +198,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <button
           type="button"
           onClick={onBackToPractice}
-          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-primary)] cursor-pointer"
+          className="liquid-btn rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-primary)] cursor-pointer"
         >
           Back to Practice
         </button>
       </div>
 
       {/* Audio & Haptics */}
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4 shadow-xs">
+      <section className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4 shadow-xs">
         <h2 className="font-display-serif text-xl font-bold text-[var(--ink-primary)]">
           Audio &amp; Haptics
         </h2>
@@ -223,7 +223,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 id="tap-sound-select"
                 value={preferences.tapSound}
                 onChange={(e) => updatePref('tapSound', e.target.value as SoundStyle)}
-                className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+                className="liquid-input flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
               >
                 {SOUND_STYLES.map((style) => (
                   <option key={style} value={style}>
@@ -237,7 +237,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   soundEngine.unlock();
                   soundEngine.play(preferences.tapSound);
                 }}
-                className="rounded-xl border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)] cursor-pointer"
+                className="liquid-btn rounded-xl border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               >
                 Preview
               </button>
@@ -256,7 +256,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 id="completion-sound-select"
                 value={preferences.completionSound}
                 onChange={(e) => updatePref('completionSound', e.target.value as SoundStyle)}
-                className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+                className="liquid-input flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
               >
                 {SOUND_STYLES.map((style) => (
                   <option key={style} value={style}>
@@ -270,7 +270,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   soundEngine.unlock();
                   soundEngine.play(preferences.completionSound);
                 }}
-                className="rounded-xl border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)] cursor-pointer"
+                className="liquid-btn rounded-xl border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold text-[var(--accent-primary)] hover:bg-[var(--accent-primary-soft)] cursor-pointer"
               >
                 Preview
               </button>
@@ -295,7 +295,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       {/* Practice & Performance */}
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4 shadow-xs">
+      <section className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4 shadow-xs">
         <h2 className="font-display-serif text-xl font-bold text-[var(--ink-primary)]">
           Practice &amp; Performance
         </h2>
@@ -312,7 +312,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               id="default-script-select"
               value={preferences.defaultScript}
               onChange={(e) => updatePref('defaultScript', e.target.value as ScriptId)}
-              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+              className="liquid-input w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
             >
               {SCRIPT_IDS.map((id) => (
                 <option key={id} value={id}>
@@ -327,20 +327,25 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               htmlFor="glass-mode-select"
               className="block text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)] mb-1.5"
             >
-              Performance / Reduced Effects
+              Glass Quality &amp; Performance Mode
             </label>
             <select
               id="glass-mode-select"
               value={preferences.glassMode}
               onChange={(e) => updatePref('glassMode', e.target.value as GlassMode)}
-              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
+              className="liquid-input w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--ink-primary)]"
             >
               <option value="auto">
-                Auto ({adaptive.useGlassBlur ? 'Frosted Glass + Motion' : 'Reduced Effects'})
+                Auto ({adaptive.useGlassBlur ? 'Standard Glass + Motion' : 'Crisp Light (Battery Saver)'})
               </option>
               <option value="glass">Standard (Frosted Glass + Motion)</option>
-              <option value="lightweight">Reduced Effects (Lightweight, Paused Mandalas)</option>
+              <option value="enhanced">Liquid Glass (High-End Devices)</option>
+              <option value="lightweight">Crisp Light (Battery Saver · Paused Mandalas)</option>
             </select>
+            <p className="mt-1 text-[11px] text-[var(--ink-muted)]">
+              Auto picks between Standard and Crisp Light only. Select Liquid Glass manually for
+              optical bevel refraction, Fresnel rims, pointer sheen, morphing lenses, and ambient petals.
+            </p>
           </div>
         </div>
 
@@ -363,7 +368,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       {/* Local JSON Export / Import */}
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4 shadow-xs">
+      <section className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4 shadow-xs">
         <div>
           <h2 className="font-display-serif text-xl font-bold text-[var(--ink-primary)]">
             Local Backup (JSON)
@@ -377,7 +382,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <button
             type="button"
             onClick={() => void handleExport()}
-            className="rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[#FCF9F2] hover:bg-[var(--accent-primary-deep)] cursor-pointer"
+            className="liquid-btn-primary rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-[#FCF9F2] hover:bg-[var(--accent-primary-deep)] cursor-pointer"
           >
             Export Backup (.json)
           </button>
@@ -386,13 +391,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             aria-label="Import merge strategy"
             value={importStrategy}
             onChange={(e) => setImportStrategy(e.target.value as 'merge' | 'replace')}
-            className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--ink-primary)]"
+            className="liquid-input rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--ink-primary)]"
           >
             <option value="merge">Merge with existing</option>
             <option value="replace">Replace local history</option>
           </select>
 
-          <label className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-primary)] cursor-pointer">
+          <label className="liquid-btn rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--ink-primary)] hover:border-[var(--accent-primary)] cursor-pointer">
             Import Backup
             <input
               type="file"
@@ -416,7 +421,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </section>
 
       {/* Optional Account Sync (Supabase) */}
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3 shadow-xs">
+      <section className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display-serif text-xl font-bold text-[var(--ink-primary)]">
             Account Sync <span className="text-sm font-normal text-[var(--ink-muted)]">(Optional)</span>

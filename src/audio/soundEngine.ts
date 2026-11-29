@@ -5,7 +5,7 @@ interface WindowWithWebkitAudio {
   webkitAudioContext?: typeof AudioContext;
 }
 
-const MASTER_AMPLIFICATION = 3.0;
+const MASTER_AMPLIFICATION = 2.0;
 
 class ProceduralAudioEngine {
   private ctx: AudioContext | null = null;

@@ -9,6 +9,8 @@ import {
 } from './domain';
 import {
   KrishnaThemeMotifs,
+  LiquidGlassBackdrop,
+  LiquidGlassFilter,
   Sidebar,
   SuryaMandalaWatermark,
   VayuMenuIcon,
@@ -21,7 +23,7 @@ import {
   SettingsView,
   StatsView,
 } from './features';
-import { useOnlineStatus } from './hooks';
+import { useAdaptiveGlass, useOnlineStatus, useParallaxTilt } from './hooks';
 import {
   getAllSessionRecords,
   loadActiveSession,
@@ -34,6 +36,7 @@ import { isSupabaseConfigured, syncWithCloud } from './sync';
 
 export const App: React.FC = () => {
   const isOnline = useOnlineStatus();
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [activeView, setActiveView] = useState<AppView>('practice');
@@ -117,6 +120,9 @@ export const App: React.FC = () => {
     [isOnline, refreshSessions],
   );
 
+  const adaptive = useAdaptiveGlass(preferences.glassMode);
+  useParallaxTilt(rootRef, adaptive.enhancedEffects);
+
   const activeTheme =
     activeView === 'practice' && activeMantraId === 'gayatri-mantra'
       ? MANTRA_REGISTRY['gayatri-mantra'].themeId
@@ -129,15 +135,25 @@ export const App: React.FC = () => {
 
   return (
     <div
+      ref={rootRef}
       data-theme={activeTheme}
       data-reduced-effects={reducedEffectsActive ? 'true' : 'false'}
+      data-enhanced-effects={adaptive.enhancedEffects ? 'true' : 'false'}
       className="relative min-h-dvh flex flex-col text-[var(--ink-primary)] transition-colors duration-300"
     >
+      {/* Layer 1 & 2: Ambient Light Backdrop + Optical SVG Refraction Filter (High-End Mode Only) */}
+      <LiquidGlassFilter enabled={adaptive.enhancedEffects} />
+      <LiquidGlassBackdrop enabled={adaptive.enhancedEffects} />
+
       {/* Inline SVG Theme Motifs */}
-      {activeTheme === 'gayatri' ? <SuryaMandalaWatermark /> : <KrishnaThemeMotifs />}
+      {activeTheme === 'gayatri' ? (
+        <SuryaMandalaWatermark enhancedEffects={adaptive.enhancedEffects} />
+      ) : (
+        <KrishnaThemeMotifs enhancedEffects={adaptive.enhancedEffects} />
+      )}
 
       {/* Top Header Bar */}
-      <header className="relative z-20 w-full border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80">
+      <header className="liquid-header relative z-20 w-full border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80">
         <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <button
@@ -173,7 +189,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => activeSessionControlRef.current.requestClose()}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-red-400 cursor-pointer"
+                  className="liquid-btn rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink-primary)] hover:border-red-400 cursor-pointer"
                 >
                   Close Session
                 </button>
@@ -181,7 +197,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => activeSessionControlRef.current.requestStart()}
-                  className="rounded-xl bg-[var(--accent-primary)] px-3 py-1.5 text-xs font-semibold text-[#FCF9F2] hover:bg-[var(--accent-primary-deep)] cursor-pointer"
+                  className="liquid-btn-primary rounded-xl bg-[var(--accent-primary)] px-3 py-1.5 text-xs font-semibold text-[#FCF9F2] hover:bg-[var(--accent-primary-deep)] cursor-pointer"
                 >
                   Start New Session
                 </button>
@@ -233,7 +249,14 @@ export const App: React.FC = () => {
 
       {/* Subtle Bottom Footer Signature */}
       <footer className="relative z-10 py-3 px-4 text-center text-[11px] tracking-wide text-[var(--ink-muted)]/85">
-        made by SuBhAm Dhar
+        <a
+          href="https://github.com/SuBhAm6G"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block rounded-md px-1.5 py-0.5 transition-colors hover:text-[var(--accent-primary)] hover:underline underline-offset-4"
+        >
+          made by SuBhAm Dhar
+        </a>
       </footer>
 
       {/* Left Sidebar Drawer (Sidebar-Only Navigation) */}

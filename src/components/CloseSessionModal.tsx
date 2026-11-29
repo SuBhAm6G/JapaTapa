@@ -33,7 +33,7 @@ export const CloseSessionModal: React.FC<CloseSessionModalProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="close-session-title"
-        className="w-full max-w-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-2xl"
+        className="celestial-glass w-full max-w-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-2xl"
       >
         <h2
           id="close-session-title"
@@ -50,21 +50,21 @@ export const CloseSessionModal: React.FC<CloseSessionModalProps> = ({
           <button
             type="button"
             onClick={onSaveAndClose}
-            className="w-full rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#FCF9F2] hover:bg-[var(--accent-primary-deep)] cursor-pointer"
+            className="liquid-btn-primary w-full rounded-xl bg-[var(--accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#FCF9F2] hover:bg-[var(--accent-primary-deep)] cursor-pointer"
           >
             Save Progress &amp; Close
           </button>
           <button
             type="button"
             onClick={onDiscard}
-            className="w-full rounded-xl border border-red-300 bg-red-50/70 px-4 py-2.5 text-sm font-semibold text-red-800 hover:bg-red-100 cursor-pointer"
+            className="liquid-btn w-full rounded-xl border border-red-300 bg-red-50/70 px-4 py-2.5 text-sm font-semibold text-red-800 hover:bg-red-100 cursor-pointer"
           >
             Discard Session
           </button>
           <button
             type="button"
             onClick={onCancel}
-            className="w-full rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
+            className="liquid-btn w-full rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
           >
             Continue Practice
           </button>

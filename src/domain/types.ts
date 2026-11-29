@@ -8,7 +8,7 @@ export type PracticeMode = 'manual' | 'pravaha';
 
 export type SoundStyle = 'wooden-bead' | 'brass-chime' | 'temple-bell' | 'mute';
 
-export type GlassMode = 'auto' | 'glass' | 'lightweight';
+export type GlassMode = 'auto' | 'glass' | 'enhanced' | 'lightweight';
 
 export interface PadaDefinition {
   readonly index: number;

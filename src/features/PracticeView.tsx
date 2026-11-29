@@ -5,6 +5,7 @@ import {
   PACE_CONFIG,
   PACE_ORDER,
   QUICK_TARGET_PRESETS,
+  computeMalaRingState,
   formatDurationMmSs,
   snapToMultipleOfThree,
   toLocalDateKey,
@@ -18,15 +19,19 @@ import {
 } from '../domain';
 import { soundEngine, triggerBeadHaptic, triggerMilestoneHaptic } from '../audio';
 import {
+  CelebrationOverlay,
   CloseSessionModal,
   GlassCounterButton,
+  LiquidMorphRow,
   LyricHighlighter,
   MalaBeadRing,
   PadmaMayuraMandala,
   RecoveryBanner,
+  SankalpaFloralBackdrop,
   VardhanaModal,
+  type BeadBurstEvent,
 } from '../components';
-import { useAdaptiveGlass, usePravahaLoop, useWakeLock } from '../hooks';
+import { useAdaptiveGlass, useLiquidSheen, usePravahaLoop, useWakeLock } from '../hooks';
 import { clearActiveSession, saveActiveSession } from '../storage';
 
 interface PracticeViewProps {
@@ -61,6 +66,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 }) => {
   const mantra = MANTRA_REGISTRY['krishna-klesha-nashaya'];
   const adaptive = useAdaptiveGlass(preferences.glassMode);
+  const cardSheen = useLiquidSheen(adaptive.enhancedEffects);
+  const ctaSheen = useLiquidSheen(adaptive.enhancedEffects);
 
   // Idle Sankalpa configuration
   const [scriptOverride, setScriptOverride] = useState<ScriptId | null>(null);
@@ -81,14 +88,38 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [pravahaResetSignal, setPravahaResetSignal] = useState(0);
   const [milestoneAnnouncement, setMilestoneAnnouncement] = useState('');
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
+  const [lastBeadBurst, setLastBeadBurst] = useState<BeadBurstEvent | null>(null);
+  const [celebrating, setCelebrating] = useState(false);
 
   const script = activeSession?.script ?? scriptOverride ?? preferences.defaultScript;
   const eyesClosedEnabled = eyesClosedOverride ?? preferences.eyesClosedMode;
 
   const lastTapTsRef = useRef(0);
+  const burstSeqRef = useRef(1);
+  const celebrationTimerRef = useRef<number | null>(null);
   const activeSessionLatestRef = useRef<ActiveSessionState | null>(null);
   const elapsedMsRef = useRef(0);
   const onInterruptRef = useRef(onInterruptActiveSession);
+
+  useEffect(() => {
+    return () => {
+      if (celebrationTimerRef.current !== null) {
+        window.clearTimeout(celebrationTimerRef.current);
+      }
+    };
+  }, []);
+
+  const triggerCelebration = useCallback((durationMs = 6500) => {
+    if (!adaptive.enhancedEffects) return;
+    setCelebrating(true);
+    if (celebrationTimerRef.current !== null) {
+      window.clearTimeout(celebrationTimerRef.current);
+    }
+    celebrationTimerRef.current = window.setTimeout(() => {
+      setCelebrating(false);
+      celebrationTimerRef.current = null;
+    }, durationMs);
+  }, [adaptive.enhancedEffects]);
 
   useEffect(() => {
     activeSessionLatestRef.current = activeSession;
@@ -223,9 +254,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       const reachedTarget = nextCount >= current.targetCount;
       const reachedMalaBoundary = nextCount % CHANTS_PER_MALA === 0;
 
+      if (adaptive.enhancedEffects) {
+        const ringBefore = computeMalaRingState(current.completedCount, current.targetCount);
+        const burstIdx =
+          ringBefore.activeBeadIndex ??
+          Math.max(0, Math.min(ringBefore.ringSize - 1, ringBefore.completedInRing - 1));
+        setLastBeadBurst({ index: burstIdx, seq: burstSeqRef.current });
+        burstSeqRef.current += 1;
+      }
+
       if (reachedTarget || reachedMalaBoundary) {
         soundEngine.play(preferences.completionSound);
         triggerMilestoneHaptic(preferences.hapticsEnabled);
+        triggerCelebration(6800);
       } else {
         soundEngine.play(preferences.tapSound);
         triggerBeadHaptic(preferences.hapticsEnabled);
@@ -258,11 +299,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       }
     },
     [
+      adaptive.enhancedEffects,
       closeModalOpen,
       persistActiveState,
       preferences.completionSound,
       preferences.hapticsEnabled,
       preferences.tapSound,
+      triggerCelebration,
       vardhanaOpen,
     ],
   );
@@ -307,6 +350,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       setSavedNotice(
         `Saved ${record.completedCount} chants (${formatDurationMmSs(record.durationSeconds)}) to Practice Log.`,
       );
+      if (record.completed) {
+        triggerCelebration(5600);
+      }
     }
 
     await clearActiveSession().catch(() => undefined);
@@ -314,7 +360,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setElapsedMs(0);
     setVardhanaOpen(false);
     setCloseModalOpen(false);
-  }, [onSessionSaved]);
+  }, [onSessionSaved, triggerCelebration]);
 
   const discardActiveSession = useCallback(async () => {
     await clearActiveSession().catch(() => undefined);
@@ -420,6 +466,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   if (!activeSession) {
     return (
       <div className="w-full max-w-xl mx-auto space-y-5 pb-6">
+        <CelebrationOverlay active={adaptive.enhancedEffects && celebrating} />
         {recoverableSession && (
           <RecoveryBanner
             recoverableSession={recoverableSession}
@@ -442,7 +489,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
         {/* Layered Ambient Mandala + Mantra Heading + Full Mantra Display */}
         <div className="relative">
-          <div className="pointer-events-none absolute -top-12 inset-x-0 flex justify-center overflow-visible">
+          <div className="parallax-layer-mandala pointer-events-none absolute -top-12 inset-x-0 flex justify-center overflow-visible">
             <PadmaMayuraMandala className="w-[310px] h-[310px] sm:w-[370px] sm:h-[370px]" />
           </div>
 
@@ -464,15 +511,21 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onScriptChange={setScriptOverride}
               activePadaIndex={null}
               isFlowActive={false}
+              enhancedEffects={adaptive.enhancedEffects}
             />
           </div>
         </div>
 
-        {/* Session Goal (Sankalpa) Setup */}
-        <section
-          aria-label="Session Goal setup"
-          className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-5 sm:p-6 shadow-[var(--shadow-soft)] space-y-5"
-        >
+        {/* Blooming Colorful Vector Flowers behind Session Goal Liquid Glass Card */}
+        <div className="relative">
+          <SankalpaFloralBackdrop enhancedEffects={adaptive.enhancedEffects} />
+
+          {/* Session Goal (Sankalpa) Setup */}
+          <section
+            aria-label="Session Goal setup"
+            {...cardSheen}
+            className="celestial-glass relative z-10 rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-5 sm:p-6 shadow-[var(--shadow-soft)] space-y-5"
+          >
           <div>
             <div className="flex items-center justify-between gap-2 mb-2.5">
               <h2 className="text-sm font-bold text-[var(--ink-primary)]">
@@ -489,8 +542,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onClick={() => handleSelectTarget(108)}
               className={`w-full mb-2.5 rounded-2xl border px-4 py-3 text-sm font-semibold transition-colors cursor-pointer flex items-center justify-between ${
                 setupTarget === 108
-                  ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--ink-primary)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]'
+                  ? 'liquid-btn--selected-gold border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--ink-primary)]'
+                  : 'liquid-btn border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-gold)]'
               }`}
             >
               <span>Full Mala (108)</span>
@@ -499,8 +552,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </span>
             </button>
 
-            {/* Quick Presets */}
-            <div className="grid grid-cols-5 gap-2">
+            {/* Quick Presets with Morphing Liquid Jewel Lens */}
+            <LiquidMorphRow
+              activeIndex={QUICK_TARGET_PRESETS.indexOf(
+                setupTarget as (typeof QUICK_TARGET_PRESETS)[number],
+              )}
+              variant="jewel"
+              enhancedEffects={adaptive.enhancedEffects}
+              className="grid grid-cols-5 gap-2"
+            >
               {QUICK_TARGET_PRESETS.map((preset) => {
                 const active = setupTarget === preset;
                 return (
@@ -509,16 +569,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     type="button"
                     onClick={() => handleSelectTarget(preset)}
                     className={`rounded-xl border py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer tabular-nums ${
-                      active
-                        ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[#FCF9F2]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]/50'
+                      adaptive.enhancedEffects
+                        ? active
+                          ? 'liquid-morph-btn-slot liquid-morph-btn-slot--jewel-active'
+                          : 'liquid-btn'
+                        : active
+                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[#FCF9F2]'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] hover:border-[var(--accent-primary)]/50'
                     }`}
                   >
                     {preset}
                   </button>
                 );
               })}
-            </div>
+            </LiquidMorphRow>
 
             {/* Custom Multiple-of-3 Stepper & Input */}
             <div className="mt-3 flex items-center gap-2">
@@ -526,7 +590,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 type="button"
                 aria-label="Decrease chant goal by 3"
                 onClick={() => handleSelectTarget(Math.max(3, setupTarget - 3))}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm font-bold text-[var(--ink-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
+                className="liquid-btn rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm font-bold text-[var(--ink-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
               >
                 -3
               </button>
@@ -542,14 +606,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   step={3}
                   value={customTargetInput}
                   onChange={(e) => handleCustomTargetChange(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-center text-sm font-semibold text-[var(--ink-primary)] tabular-nums"
+                  className="liquid-input w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-center text-sm font-semibold text-[var(--ink-primary)] tabular-nums"
                 />
               </div>
               <button
                 type="button"
                 aria-label="Increase chant goal by 3"
                 onClick={() => handleSelectTarget(setupTarget + 3)}
-                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm font-bold text-[var(--ink-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
+                className="liquid-btn rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm font-bold text-[var(--ink-primary)] hover:bg-[var(--bg-surface-muted)] cursor-pointer"
               >
                 +3
               </button>
@@ -561,12 +625,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             )}
           </div>
 
-          {/* Pace (Laya) */}
+          {/* Pace (Laya) with Morphing Clear Liquid Lens */}
           <div>
             <h3 className="text-sm font-bold text-[var(--ink-primary)] mb-2">
               Pace <span className="font-normal text-[var(--ink-muted)]">(Laya)</span>
             </h3>
-            <div className="grid grid-cols-3 gap-2">
+            <LiquidMorphRow
+              activeIndex={PACE_ORDER.indexOf(setupPace)}
+              variant="neutral"
+              enhancedEffects={adaptive.enhancedEffects}
+              className="grid grid-cols-3 gap-2"
+            >
               {PACE_ORDER.map((paceId) => {
                 const meta = PACE_CONFIG[paceId];
                 const selected = setupPace === paceId;
@@ -575,10 +644,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     key={paceId}
                     type="button"
                     onClick={() => setSetupPace(paceId)}
-                    className={`rounded-xl border px-2.5 py-2.5 text-left transition-colors cursor-pointer ${
-                      selected
-                        ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
-                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--accent-primary)]/40'
+                    className={`rounded-xl border px-2.5 py-2.5 text-center transition-colors cursor-pointer ${
+                      adaptive.enhancedEffects
+                        ? selected
+                          ? 'liquid-morph-btn-slot'
+                          : 'liquid-btn'
+                        : selected
+                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--accent-primary)]/40'
                     }`}
                   >
                     <div className="text-xs sm:text-sm font-bold text-[var(--ink-primary)]">
@@ -593,20 +666,29 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   </button>
                 );
               })}
-            </div>
+            </LiquidMorphRow>
           </div>
 
-          {/* Mode Toggle: Auto Flow (Default) vs Manual Tap */}
+          {/* Mode Toggle: Auto Flow (Default) vs Manual Tap with Morphing Clear Liquid Lens */}
           <div>
             <h3 className="text-sm font-bold text-[var(--ink-primary)] mb-2">Mode</h3>
-            <div className="grid grid-cols-2 gap-2">
+            <LiquidMorphRow
+              activeIndex={setupMode === 'pravaha' ? 0 : 1}
+              variant="neutral"
+              enhancedEffects={adaptive.enhancedEffects}
+              className="grid grid-cols-2 gap-2"
+            >
               <button
                 type="button"
                 onClick={() => setSetupMode('pravaha')}
-                className={`rounded-xl border px-3 py-2.5 text-left cursor-pointer ${
-                  setupMode === 'pravaha'
-                    ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]'
+                className={`rounded-xl border px-3 py-2.5 text-center cursor-pointer ${
+                  adaptive.enhancedEffects
+                    ? setupMode === 'pravaha'
+                      ? 'liquid-morph-btn-slot'
+                      : 'liquid-btn'
+                    : setupMode === 'pravaha'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]'
                 }`}
               >
                 <div className="text-xs sm:text-sm font-bold text-[var(--ink-primary)]">
@@ -620,10 +702,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSetupMode('manual')}
-                className={`rounded-xl border px-3 py-2.5 text-left cursor-pointer ${
-                  setupMode === 'manual'
-                    ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]'
+                className={`rounded-xl border px-3 py-2.5 text-center cursor-pointer ${
+                  adaptive.enhancedEffects
+                    ? setupMode === 'manual'
+                      ? 'liquid-morph-btn-slot'
+                      : 'liquid-btn'
+                    : setupMode === 'manual'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-primary-soft)]'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)]'
                 }`}
               >
                 <div className="text-xs sm:text-sm font-bold text-[var(--ink-primary)]">
@@ -633,18 +719,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   Tap to count at your own breath
                 </div>
               </button>
-            </div>
+            </LiquidMorphRow>
           </div>
 
           <button
             type="button"
             disabled={targetError !== null}
             onClick={() => startNewSession()}
-            className="w-full rounded-2xl bg-[var(--accent-primary)] px-5 py-3.5 text-sm sm:text-base font-semibold text-[#FCF9F2] shadow-md hover:bg-[var(--accent-primary-deep)] disabled:opacity-50 transition-colors cursor-pointer"
+            {...ctaSheen}
+            className="liquid-btn-primary w-full rounded-2xl bg-[var(--accent-primary)] px-5 py-3.5 text-sm sm:text-base font-semibold text-[#FCF9F2] shadow-md hover:bg-[var(--accent-primary-deep)] disabled:opacity-50 transition-colors cursor-pointer"
           >
             Begin Practice (Sadhana) · {setupTarget} Chants
           </button>
         </section>
+        </div>
       </div>
     );
   }
@@ -654,6 +742,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   // =========================================================================
   return (
     <div className="w-full max-w-2xl mx-auto flex-1 flex flex-col items-center space-y-4 pb-2">
+      {/* Effect #8: Sanctum Focus Spotlight (Dhyana Vignette) in Celestial mode */}
+      {adaptive.enhancedEffects && isSessionActivelyRunning && (
+        <div
+          data-testid="dhyana-vignette"
+          aria-hidden="true"
+          className="dhyana-vignette pointer-events-none fixed inset-0 z-0"
+        />
+      )}
+
+      {/* Effect #7: Rewarding Soothing End-of-Session Celebration */}
+      <CelebrationOverlay active={adaptive.enhancedEffects && celebrating} />
+
       {/* Screen reader polite milestone announcements */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {milestoneAnnouncement}
@@ -666,6 +766,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         activeChantProgress={pravahaState.chantProgress}
         reducedMotion={adaptive.reducedMotion}
         dhyanaActive={eyesClosedEnabled}
+        enhancedEffects={adaptive.enhancedEffects}
+        pace={activeSession.pace}
+        celebrating={celebrating}
+        lastBeadBurst={lastBeadBurst}
         statusLabel={activeStatusLabel}
         elapsedLabel={formatDurationMmSs(elapsedSeconds)}
       />
@@ -683,16 +787,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         activePadaIndex={pravahaState.activePadaIndex}
         padaProgress={pravahaState.padaProgress}
         isFlowActive={activeSession.mode === 'pravaha' && !activeSession.isPaused}
+        enhancedEffects={adaptive.enhancedEffects}
       />
 
       {/* Mid-session Pace (Laya), Mode & Pause Controls */}
-      <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+      <div className="celestial-glass w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
         <div className="flex items-center gap-2 text-xs text-[var(--ink-secondary)] tabular-nums">
           <span className="font-semibold text-[var(--ink-primary)]">
             {formatDurationMmSs(elapsedSeconds)}
           </span>
           <span aria-hidden="true">·</span>
-          <div className="inline-flex rounded-full bg-[var(--bg-surface-muted)] p-0.5">
+          <div className="liquid-pill-track inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)] p-0.5">
             {PACE_ORDER.map((paceId) => (
               <button
                 key={paceId}
@@ -707,7 +812,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 }}
                 className={`px-2 py-0.5 rounded-full text-[11px] font-medium cursor-pointer ${
                   activeSession.pace === paceId
-                    ? 'bg-[var(--accent-primary)] text-[#FCF9F2]'
+                    ? 'liquid-btn-primary bg-[var(--accent-primary)] text-[#FCF9F2]'
                     : 'text-[var(--ink-secondary)]'
                 }`}
               >
@@ -729,7 +834,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   return next;
                 })
               }
-              className="rounded-full border border-[var(--accent-primary)]/40 bg-[var(--accent-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)] cursor-pointer"
+              className="liquid-btn--selected rounded-full border border-[var(--accent-primary)]/40 bg-[var(--accent-primary-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-primary)] cursor-pointer"
             >
               {activeSession.isPaused ? 'Resume' : 'Pause'}
             </button>
@@ -751,8 +856,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             }}
             className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${
               activeSession.mode === 'pravaha'
-                ? 'border-[var(--accent-primary)]/45 bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-muted)]'
+                ? 'liquid-btn--selected border-[var(--accent-primary)]/45 bg-[var(--accent-primary-soft)] text-[var(--accent-primary)]'
+                : 'liquid-btn border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:bg-[var(--bg-surface-muted)]'
             }`}
           >
             {activeSession.mode === 'pravaha' ? 'Auto' : 'Manual'}
@@ -764,8 +869,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             onClick={() => setEyesClosedOverride(!eyesClosedEnabled)}
             className={`rounded-full border px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
               eyesClosedEnabled
-                ? 'border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--ink-primary)]'
-                : 'border-[var(--border-subtle)] text-[var(--ink-muted)]'
+                ? 'liquid-btn--selected-gold border-[var(--accent-gold)] bg-[var(--accent-gold-soft)] text-[var(--ink-primary)]'
+                : 'liquid-btn border-[var(--border-subtle)] text-[var(--ink-muted)]'
             }`}
           >
             Dhyana Touch

@@ -1,5 +1,6 @@
 import React from 'react';
 import { SCRIPT_LABELS, type PadaDefinition, type ScriptId } from '../domain';
+import { useLiquidSheen } from '../hooks';
 
 interface LyricHighlighterProps {
   readonly padas: readonly PadaDefinition[];
@@ -8,6 +9,7 @@ interface LyricHighlighterProps {
   readonly activePadaIndex: number | null;
   readonly padaProgress?: number;
   readonly isFlowActive: boolean;
+  readonly enhancedEffects?: boolean;
 }
 
 const SCRIPT_ORDER: readonly ScriptId[] = ['iast', 'devanagari', 'bangla'];
@@ -39,13 +41,16 @@ export const LyricHighlighter: React.FC<LyricHighlighterProps> = ({
   activePadaIndex,
   padaProgress = 0,
   isFlowActive,
+  enhancedEffects = false,
 }) => {
   const typographyClasses = getScriptTypographyClasses(script);
+  const sheenHandlers = useLiquidSheen(enhancedEffects);
 
   return (
     <section
       aria-label="Mantra Text"
-      className="w-full max-w-lg mx-auto rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 px-4 py-4 sm:px-7 sm:py-5 shadow-[var(--shadow-soft)]"
+      {...sheenHandlers}
+      className="celestial-glass w-full max-w-lg mx-auto rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 px-4 py-4 sm:px-7 sm:py-5 shadow-[var(--shadow-soft)]"
     >
       {/* 3-Script Instant Pill Switcher */}
       <div className="flex items-center justify-between gap-2 mb-3.5">
@@ -55,7 +60,7 @@ export const LyricHighlighter: React.FC<LyricHighlighterProps> = ({
         <div
           role="radiogroup"
           aria-label="Mantra script selector"
-          className="inline-flex rounded-full bg-[var(--bg-surface-muted)] p-0.5 border border-[var(--border-subtle)]"
+          className="liquid-pill-track inline-flex rounded-full bg-[var(--bg-surface-muted)] p-0.5 border border-[var(--border-subtle)]"
         >
           {SCRIPT_ORDER.map((id) => {
             const selected = script === id;
@@ -75,7 +80,7 @@ export const LyricHighlighter: React.FC<LyricHighlighterProps> = ({
                       : ''
                 } ${
                   selected
-                    ? 'bg-[var(--accent-primary)] text-[#FCF9F2] shadow-xs'
+                    ? 'liquid-btn-primary bg-[var(--accent-primary)] text-[#FCF9F2] shadow-xs'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >

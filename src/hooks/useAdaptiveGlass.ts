@@ -3,13 +3,15 @@ import type { GlassMode } from '../domain';
 
 export interface AdaptivePerformanceResult {
   readonly useGlassBlur: boolean;
+  readonly enhancedEffects: boolean;
   readonly reducedMotion: boolean;
   readonly lowConcurrencyDevice: boolean;
 }
 
 /**
- * Evaluates whether backdrop-filter glassmorphism should be enabled or downgraded
- * to a zero-latency layered CSS gradient for low-end smartphones.
+ * Evaluates display and effects tier from user preference and device signals.
+ * Auto strictly picks between Standard (glass) and Reduced (lightweight),
+ * never enabling Celestial / Rich Effects ('enhanced') automatically.
  */
 export function useAdaptiveGlass(glassMode: GlassMode): AdaptivePerformanceResult {
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => {
@@ -36,8 +38,10 @@ export function useAdaptiveGlass(glassMode: GlassMode): AdaptivePerformanceResul
     typeof navigator.hardwareConcurrency === 'number' &&
     navigator.hardwareConcurrency <= 4;
 
+  const enhancedEffects = glassMode === 'enhanced' && !reducedMotion;
+
   const useGlassBlur =
-    glassMode === 'glass'
+    glassMode === 'enhanced' || glassMode === 'glass'
       ? true
       : glassMode === 'lightweight'
         ? false
@@ -45,6 +49,7 @@ export function useAdaptiveGlass(glassMode: GlassMode): AdaptivePerformanceResul
 
   return {
     useGlassBlur,
+    enhancedEffects,
     reducedMotion,
     lowConcurrencyDevice,
   };

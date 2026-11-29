@@ -49,7 +49,7 @@ export const ContributionHeatmap: React.FC<ContributionHeatmapProps> = ({ sessio
   return (
     <section
       aria-label="Daily practice heatmap"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-[var(--shadow-soft)]"
+      className="celestial-glass rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-[var(--shadow-soft)]"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>

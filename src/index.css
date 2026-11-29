@@ -503,7 +503,9 @@
 
 [data-reduced-effects='true'] .mandala-spin,
 [data-reduced-effects='true'] .vayu-curve,
-[data-reduced-effects='true'] .tap-ripple {
+[data-reduced-effects='true'] .tap-ripple,
+[data-reduced-effects='true'] .floral-bloom-a,
+[data-reduced-effects='true'] .floral-bloom-b {
   animation-play-state: paused !important;
 }
 
@@ -512,9 +514,623 @@
   .pada-line,
   .mandala-spin,
   .vayu-curve,
-  .tap-ripple {
+  .tap-ripple,
+  .pranayama-aura,
+  .dhupa-wisp-left,
+  .dhupa-wisp-right,
+  .bead-spark-ring,
+  .parijat-drift-petal,
+  .celebration-lotus-halo,
+  .mandala-bloom-active,
+  .ambient-bloom,
+  .floral-bloom-a,
+  .floral-bloom-b {
     transition: none !important;
     animation: none !important;
     animation-play-state: paused !important;
   }
+
+  [data-enhanced-effects='true'] .liquid-morph-lens {
+    transition: opacity 150ms ease !important;
+  }
+}
+
+/* Gentle Blooming Motion for Floral Backdrop */
+@keyframes floral-bloom-sway-a {
+  0% {
+    transform: scale(0.95) rotate(-2.5deg);
+  }
+  100% {
+    transform: scale(1.05) rotate(2.5deg);
+  }
+}
+
+@keyframes floral-bloom-sway-b {
+  0% {
+    transform: scale(0.94) rotate(2deg);
+  }
+  100% {
+    transform: scale(1.06) rotate(-2.5deg);
+  }
+}
+
+.floral-bloom-a {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: floral-bloom-sway-a 7.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.floral-bloom-b {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: floral-bloom-sway-b 9.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Celestial / Apple Liquid Glass Mode (Explicit High-End Opt-In Only)
+   6-Layer Optical Material: Ambient Blooms + SVG Displacement + Fresnel Rims
+   + Pointer Sheen + Morphing Lens + Tactile Press Physics
+   ========================================================================== */
+
+/* Layer 1: Slow-drifting ambient colour fields behind Liquid Glass */
+@keyframes ambient-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(28px, 18px, 0) scale(1.08);
+  }
+}
+
+@keyframes ambient-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(-24px, -16px, 0) scale(0.95);
+  }
+}
+
+.ambient-bloom {
+  filter: blur(44px);
+  will-change: transform;
+}
+
+.ambient-bloom-gold {
+  background: radial-gradient(circle, rgba(212, 173, 92, 0.2) 0%, transparent 70%);
+  animation: ambient-drift-a 18s ease-in-out infinite alternate;
+}
+
+.ambient-bloom-teal {
+  background: radial-gradient(circle, rgba(47, 102, 112, 0.22) 0%, transparent 70%);
+  animation: ambient-drift-b 22s ease-in-out infinite alternate;
+}
+
+.ambient-bloom-ivory {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(164, 214, 220, 0.14) 50%,
+    transparent 74%
+  );
+  animation: ambient-drift-a 25s ease-in-out infinite alternate-reverse;
+}
+
+/* Layer 2 + 3: Header Liquid Glass */
+[data-enhanced-effects='true'] .liquid-header {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(14px) saturate(125%) brightness(1.04);
+  -webkit-backdrop-filter: blur(14px) saturate(125%) brightness(1.04);
+  border-bottom-color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow:
+    0 8px 24px -12px rgba(20, 48, 54, 0.1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.62);
+}
+
+[data-theme='gayatri'][data-enhanced-effects='true'] .liquid-header {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* Layer 2 + 3 + 4: Crystal-Clear Outer Card Glass with Fresnel Rim + Pointer Sheen */
+[data-enhanced-effects='true'] .celestial-glass {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(244, 250, 251, 0.14) 100%
+  ) !important;
+  border-color: transparent !important;
+  backdrop-filter: blur(11px) saturate(122%) contrast(1.03) brightness(1.04);
+  -webkit-backdrop-filter: blur(11px) saturate(122%) contrast(1.03) brightness(1.04);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -8px 18px rgba(47, 102, 112, 0.06),
+    0 14px 36px -10px rgba(20, 48, 54, 0.14),
+    0 2px 8px rgba(20, 48, 54, 0.05);
+}
+
+@supports (backdrop-filter: url(#liquid-glass-refract)) {
+  [data-enhanced-effects='true'] .celestial-glass {
+    backdrop-filter: url(#liquid-glass-refract) blur(8px) saturate(120%) brightness(1.04);
+  }
+}
+
+[data-enhanced-effects='true'] .celestial-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.14) 46%,
+    rgba(255, 255, 255, 0.1) 56%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+[data-enhanced-effects='true'] .celestial-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 150px at var(--gx, 50%) var(--gy, -15%),
+    rgba(255, 255, 255, 0.36),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Bright airy Liquid Glass for Navigation Drawer (avoids dark-backdrop dimming) */
+[data-enhanced-effects='true'] .celestial-drawer {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 254, 250, 0.78) 0%,
+    rgba(252, 249, 242, 0.64) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(145%) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(145%) brightness(1.06);
+  border-right-color: rgba(255, 255, 255, 0.72) !important;
+  box-shadow:
+    14px 0 36px -12px rgba(20, 48, 54, 0.16),
+    inset -1.5px 0 1px rgba(255, 255, 255, 0.85);
+}
+
+/* Keep direct interactive children above the pointer sheen overlay */
+[data-enhanced-effects='true'] .celestial-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Unselected Recessed Crystal Wells (3, 9, 27, 54, Slow, Brisk, Auto, inputs) */
+[data-enhanced-effects='true'] .liquid-btn,
+[data-enhanced-effects='true'] .liquid-input {
+  position: relative;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  ) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(6px) saturate(118%);
+  -webkit-backdrop-filter: blur(6px) saturate(118%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -2px 5px rgba(20, 48, 54, 0.04),
+    0 2px 6px rgba(20, 48, 54, 0.03);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 180ms ease,
+    filter 140ms ease,
+    box-shadow 180ms ease;
+}
+
+[data-enhanced-effects='true'] .liquid-btn:hover {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 6px 14px -4px rgba(20, 48, 54, 0.09);
+}
+
+[data-enhanced-effects='true'] .liquid-btn:active {
+  transform: scale(0.975);
+  filter: brightness(1.08);
+}
+
+/* Neutral Selected Lens (Steady, Manual, Full Mala 108) — crystal clear water lens */
+[data-enhanced-effects='true'] .liquid-btn--selected,
+[data-enhanced-effects='true'] .liquid-morph-lens--neutral {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.14) 52%,
+    rgba(198, 228, 232, 0.18) 100%
+  ) !important;
+  border-color: transparent !important;
+  backdrop-filter: blur(10px) saturate(135%) brightness(1.06);
+  -webkit-backdrop-filter: blur(10px) saturate(135%) brightness(1.06);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -5px 12px rgba(47, 102, 112, 0.07),
+    0 10px 24px -8px rgba(20, 48, 54, 0.15),
+    0 2px 6px rgba(20, 48, 54, 0.05);
+}
+
+[data-enhanced-effects='true'] .liquid-btn--selected-gold {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(212, 173, 92, 0.16) 100%
+  ) !important;
+  border-color: transparent !important;
+  backdrop-filter: blur(10px) saturate(135%) brightness(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(135%) brightness(1.05);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -5px 12px rgba(182, 141, 64, 0.1),
+    0 10px 24px -8px rgba(120, 88, 30, 0.14);
+}
+
+[data-enhanced-effects='true'] .liquid-btn--selected::before,
+[data-enhanced-effects='true'] .liquid-btn--selected-gold::before,
+[data-enhanced-effects='true'] .liquid-morph-lens::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.1) 46%,
+    rgba(255, 255, 255, 0.08) 56%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Active Tinted Peacock-Teal Crystal (Begin Practice CTA & active preset pill lens) */
+[data-enhanced-effects='true'] .liquid-btn-primary,
+[data-enhanced-effects='true'] .liquid-morph-lens--jewel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(62, 130, 140, 0.72) 0%,
+    rgba(34, 82, 92, 0.8) 100%
+  ) !important;
+  border-color: transparent !important;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  color: #fffdf9 !important;
+  text-shadow: 0 1px 2px rgba(10, 30, 35, 0.35);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -6px 14px rgba(164, 224, 228, 0.35),
+    0 12px 28px -8px rgba(20, 48, 54, 0.38),
+    0 2px 6px rgba(20, 48, 54, 0.12);
+  transition:
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 140ms ease,
+    box-shadow 160ms ease;
+}
+
+[data-theme='gayatri'][data-enhanced-effects='true'] .liquid-btn-primary {
+  background: linear-gradient(
+    135deg,
+    rgba(216, 126, 42, 0.78) 0%,
+    rgba(150, 76, 16, 0.84) 100%
+  ) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+    inset 0 -6px 14px rgba(255, 222, 164, 0.34),
+    0 12px 28px -8px rgba(120, 58, 12, 0.34);
+}
+
+[data-enhanced-effects='true'] .liquid-btn-primary::before,
+[data-enhanced-effects='true'] .liquid-btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Sweeping glossy top meniscus + pointer-reactive specular sheen */
+[data-enhanced-effects='true'] .liquid-btn-primary::after,
+[data-enhanced-effects='true'] .liquid-morph-lens--jewel::after,
+[data-enhanced-effects='true'] .liquid-btn-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse 92% 52% at 50% 0%,
+      rgba(255, 255, 255, 0.32),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle 140px at var(--gx, 50%) var(--gy, 20%),
+      rgba(255, 255, 255, 0.34),
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
+[data-enhanced-effects='true'] .liquid-btn-primary:active,
+[data-enhanced-effects='true'] .liquid-btn-gold:active {
+  transform: scale(0.975);
+  filter: brightness(1.08);
+}
+
+[data-enhanced-effects='true'] .liquid-btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    rgba(220, 176, 86, 0.78) 0%,
+    rgba(154, 114, 38, 0.84) 100%
+  ) !important;
+  border-color: transparent !important;
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  color: #fffdf9 !important;
+  text-shadow: 0 1px 2px rgba(45, 30, 8, 0.32);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -6px 12px rgba(255, 232, 175, 0.3),
+    0 10px 24px -8px rgba(120, 88, 28, 0.34);
+}
+
+/* Layer 5: Morphing Floating Lens Spring Physics */
+[data-enhanced-effects='true'] .liquid-morph-lens {
+  position: absolute !important;
+  border-radius: 0.75rem;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    width 420ms cubic-bezier(0.22, 1.35, 0.36, 1),
+    opacity 200ms ease;
+  will-change: transform, width;
+}
+
+[data-enhanced-effects='true'] .liquid-morph-btn-slot {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-enhanced-effects='true'] .liquid-morph-btn-slot--jewel-active {
+  color: #fffdf9 !important;
+  text-shadow: 0 1px 2px rgba(10, 30, 35, 0.35);
+}
+
+/* Segmented track glass */
+[data-enhanced-effects='true'] .liquid-pill-track {
+  background: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(12px) saturate(155%);
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  box-shadow: inset 0 1px 2px rgba(20, 48, 54, 0.08);
+}
+
+[data-enhanced-effects='true'] .japa-counter-btn--glass {
+  background: linear-gradient(
+    135deg,
+    rgba(62, 130, 140, 0.72) 0%,
+    rgba(34, 82, 92, 0.8) 100%
+  ) !important;
+  border-color: transparent !important;
+  backdrop-filter: blur(18px) saturate(190%);
+  -webkit-backdrop-filter: blur(18px) saturate(190%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -8px 18px rgba(164, 224, 228, 0.35),
+    0 16px 36px -10px rgba(20, 48, 54, 0.42);
+}
+
+/* Effect #3: Micro-parallax depth layers driven by --px / --py */
+[data-enhanced-effects='true'] .parallax-layer-bg {
+  transform: translate3d(calc(var(--px, 0) * 6px), calc(var(--py, 0) * 6px), 0);
+  will-change: transform;
+}
+
+[data-enhanced-effects='true'] .parallax-layer-mandala {
+  transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 10px), 0);
+  will-change: transform;
+}
+
+[data-enhanced-effects='true'] .parallax-layer-ring {
+  transform: translate3d(calc(var(--px, 0) * -5px), calc(var(--py, 0) * -5px), 0);
+  will-change: transform;
+}
+
+/* Effect #2: Breath-Synchronized Aura Halo (Pranayama Pulse) */
+@keyframes pranayama-pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.24;
+  }
+  45% {
+    transform: scale(1.08);
+    opacity: 0.56;
+  }
+}
+
+.pranayama-aura {
+  background: radial-gradient(
+    circle,
+    var(--accent-gold-soft) 0%,
+    var(--accent-primary-soft) 45%,
+    transparent 74%
+  );
+  animation: pranayama-pulse var(--pranayama-duration, 7.8s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Effect #4: Bead completion spark burst */
+@keyframes bead-spark-burst {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(2.75);
+    opacity: 0;
+  }
+}
+
+.bead-spark-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bead-spark-burst 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Effect #5: Rising Sacred Incense (Dhupa) Wisps */
+@keyframes dhupa-rise {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.96);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translate3d(5px, -10px, 0) scale(1.03);
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(-3px, -28px, 0) scale(1.07);
+    opacity: 0.08;
+  }
+}
+
+.dhupa-wisp-left {
+  animation: dhupa-rise 9.5s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.dhupa-wisp-right {
+  animation: dhupa-rise 11.2s ease-in-out infinite alternate-reverse;
+  will-change: transform, opacity;
+}
+
+/* Effect #7: End-of-session Parijat / Lotus Petal Drift + Lotus Halo */
+@keyframes parijat-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.92;
+  }
+  55% {
+    transform: translate3d(18px, 52vh, 0) rotate(130deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-12px, 108vh, 0) rotate(250deg);
+    opacity: 0;
+  }
+}
+
+.parijat-drift-petal {
+  animation-name: parijat-drift;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+@keyframes celebration-lotus-glow {
+  0% {
+    transform: scale(0.84);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.04);
+    opacity: 0.34;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0.16;
+  }
+}
+
+.celebration-lotus-halo {
+  background: radial-gradient(
+    circle,
+    rgba(242, 210, 130, 0.55) 0%,
+    rgba(47, 102, 112, 0.24) 48%,
+    transparent 74%
+  );
+  animation: celebration-lotus-glow 3.4s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Effect #8: Sanctum Focus Spotlight (Dhyana Vignette) */
+.dhyana-vignette {
+  background: radial-gradient(
+    circle at 50% 42%,
+    transparent 40%,
+    rgba(24, 38, 42, 0.16) 100%
+  );
+  transition: opacity 450ms ease;
+}
+
+/* Effect #10: Subtle Completion Mandala Bloom Wave */
+@keyframes mandala-bloom-wave {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.mandala-bloom-active {
+  animation: mandala-bloom-wave 2.4s ease-in-out;
+  will-change: transform;
 }

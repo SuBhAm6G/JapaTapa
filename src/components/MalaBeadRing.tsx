@@ -1,6 +1,11 @@
 import React, { useMemo } from 'react';
-import { computeMalaRingState } from '../domain';
+import { PACE_CONFIG, computeMalaRingState, type PaceId } from '../domain';
 import { PadmaMayuraMandala } from './MandalaWheels';
+
+export interface BeadBurstEvent {
+  readonly index: number;
+  readonly seq: number;
+}
 
 interface MalaBeadRingProps {
   readonly completedCount: number;
@@ -8,6 +13,10 @@ interface MalaBeadRingProps {
   readonly activeChantProgress?: number;
   readonly reducedMotion?: boolean;
   readonly dhyanaActive?: boolean;
+  readonly enhancedEffects?: boolean;
+  readonly pace?: PaceId;
+  readonly celebrating?: boolean;
+  readonly lastBeadBurst?: BeadBurstEvent | null;
   readonly statusLabel?: string;
   readonly elapsedLabel?: string;
 }
@@ -37,6 +46,10 @@ export const MalaBeadRing: React.FC<MalaBeadRingProps> = ({
   activeChantProgress = 0,
   reducedMotion = false,
   dhyanaActive = false,
+  enhancedEffects = false,
+  pace = 'madhya',
+  celebrating = false,
+  lastBeadBurst = null,
   statusLabel,
   elapsedLabel,
 }) => {
@@ -70,11 +83,21 @@ export const MalaBeadRing: React.FC<MalaBeadRingProps> = ({
 
   const activePos =
     ring.activeBeadIndex !== null ? geometry.positions[ring.activeBeadIndex] : undefined;
+  const burstPos =
+    enhancedEffects && lastBeadBurst !== null
+      ? geometry.positions[lastBeadBurst.index]
+      : undefined;
   const arcFraction =
     ring.ringSize > 0
       ? Math.min(1, (ring.completedInRing + (activePos ? activeChantProgress : 0)) / ring.ringSize)
       : 0;
   const arcDashOffset = geometry.circumference * (1 - arcFraction);
+
+  // Leading luminous cord trail tip angle in radians (Effect #4)
+  const cordTipAngle = -Math.PI / 2 + arcFraction * Math.PI * 2;
+  const cordTipX = Number((geometry.center + geometry.radius * Math.cos(cordTipAngle)).toFixed(2));
+  const cordTipY = Number((geometry.center + geometry.radius * Math.sin(cordTipAngle)).toFixed(2));
+  const pranayamaDurationSec = (PACE_CONFIG[pace].totalDurationMs / 1000).toFixed(1);
 
   return (
     <div className="relative flex flex-col items-center justify-center">
@@ -91,17 +114,34 @@ export const MalaBeadRing: React.FC<MalaBeadRingProps> = ({
       )}
 
       <div className="relative flex items-center justify-center">
-        {/* Ambient spinning Padma-Mayura Mandala centered directly behind the 3D mala ring */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <PadmaMayuraMandala
-            dhyanaActive={dhyanaActive}
-            className="w-[304px] h-[304px] sm:w-[356px] sm:h-[356px]"
+        {/* Effect #2: Breath-Synchronized Aura Halo (Pranayama Pulse) in Celestial mode */}
+        {enhancedEffects && (
+          <div
+            aria-hidden="true"
+            style={{ '--pranayama-duration': `${pranayamaDurationSec}s` } as React.CSSProperties}
+            className="pranayama-aura pointer-events-none absolute w-[264px] h-[264px] sm:w-[310px] sm:h-[310px] rounded-full"
           />
+        )}
+
+        {/* Ambient spinning Padma-Mayura Mandala centered directly behind the 3D mala ring */}
+        <div
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center ${
+            enhancedEffects ? 'parallax-layer-mandala' : ''
+          }`}
+        >
+          <div className={enhancedEffects && celebrating ? 'mandala-bloom-active' : undefined}>
+            <PadmaMayuraMandala
+              dhyanaActive={dhyanaActive}
+              className="w-[304px] h-[304px] sm:w-[356px] sm:h-[356px]"
+            />
+          </div>
         </div>
 
         <svg
           viewBox="0 0 300 300"
-          className="relative z-10 w-[248px] h-[248px] sm:w-[288px] sm:h-[288px] overflow-visible select-none"
+          className={`relative z-10 w-[248px] h-[248px] sm:w-[288px] sm:h-[288px] overflow-visible select-none ${
+            enhancedEffects ? 'parallax-layer-ring' : ''
+          }`}
           role="img"
           aria-label={`Mala bead ring showing ${ring.completedInRing} of ${ring.ringSize} beads completed`}
         >
@@ -192,6 +232,29 @@ export const MalaBeadRing: React.FC<MalaBeadRingProps> = ({
               r={geometry.beadRadius * (3.15 + activeChantProgress * 0.55)}
               fill="url(#activeHaloGrad)"
               style={reducedMotion ? undefined : { transition: 'cx 180ms ease, cy 180ms ease' }}
+            />
+          )}
+
+          {/* Effect #4: Luminous cord trail orb & bead completion spark ripple */}
+          {enhancedEffects && arcFraction > 0 && arcFraction < 1 && (
+            <circle
+              cx={cordTipX}
+              cy={cordTipY}
+              r="4.2"
+              fill="#FFF4CE"
+              fillOpacity="0.88"
+            />
+          )}
+          {burstPos && lastBeadBurst && (
+            <circle
+              key={lastBeadBurst.seq}
+              cx={burstPos.cx}
+              cy={burstPos.cy}
+              r={geometry.beadRadius * 1.15}
+              fill="none"
+              stroke="#E6C26F"
+              strokeWidth="2.2"
+              className="bead-spark-ring"
             />
           )}
 

@@ -13,7 +13,7 @@ export const ScriptIdSchema = z.enum(['iast', 'devanagari', 'bangla']);
 export const PaceIdSchema = z.enum(['vilambita', 'madhya', 'druta']);
 export const PracticeModeSchema = z.enum(['manual', 'pravaha']);
 export const SoundStyleSchema = z.enum(['wooden-bead', 'brass-chime', 'temple-bell', 'mute']);
-export const GlassModeSchema = z.enum(['auto', 'glass', 'lightweight']);
+export const GlassModeSchema = z.enum(['auto', 'glass', 'enhanced', 'lightweight']);
 
 const IsoTimestampSchema = z.string().refine((val) => !Number.isNaN(Date.parse(val)), {
   error: 'Invalid ISO timestamp',
